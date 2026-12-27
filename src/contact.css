@@ -1,0 +1,47 @@
+/* At the end of the page the black link area and street share a screen. */
+.contact { scroll-margin-top: calc(22px - var(--header)); min-height: 100svh; display: grid; grid-template-rows: 1fr auto; background: #080808; color: #fff; }
+.contact .wrap { display: flex; flex-direction: column; justify-content: space-between; width: min(92%, 1600px); }
+.footer-grid { grid-template-columns: 35% 36% 1fr; padding-top: clamp(29px, 5.2svh, 72px); }
+.footer-grid .brand { font-size: clamp(17px, 1.38vw, 24px); }
+.footer-grid .brand img { display: none; }
+.footer-grid p { color: #c4c4c4; font-size: clamp(13px, 1vw, 18px); margin-top: .28em; }
+.footer-grid > :not(:first-child) { display: flex; flex-wrap: wrap; gap: .55em 1.2em; font-size: clamp(14px, 1.13vw, 20px); letter-spacing: -.025em; }
+.footer-grid .footer-nav { display: grid; grid-template-columns: max-content max-content; column-gap: 2em; }
+.footer-grid .inline-link { font-weight: 480; gap: .18em; }
+.footer-grid a:hover, .farewell a:hover { color: #ffb79b; }
+.farewell { padding: 3.2svh 0 1.8svh; }
+.farewell h2 { font-size: clamp(32px, 3.75vw, 74px); letter-spacing: -.053em; font-weight: 510; }
+.farewell a { font-weight: 460; font-size: clamp(14px, 1.1vw, 20px); }
+.farewell a:hover svg { transform: translateY(-4px); }
+.street { height: clamp(325px, min(49vw, 66svh), 930px); background: #fff; }
+.street-name { position: absolute; top: 6%; left: 0; width: 100%; color: #edeced; line-height: .87; text-transform: uppercase; text-align: center; font-size: min(24.6vw, 38svh); font-weight: 700; letter-spacing: -.075em; padding-right: .075em; }
+.crowd { position: absolute; inset: 0; container-type: size; }
+.pedestrian {
+  position: absolute; bottom: 26%; width: max(8.75%, 20cqh); aspect-ratio: .5;
+  transform: translateX(-50%) scaleX(var(--face)) scale(var(--scale)); transform-origin: center bottom;
+}
+.pedestrian[data-row="1"] { z-index: 4; width: max(11.8%, 25cqh); bottom: -10%; }
+.pedestrian > div {
+  position: absolute; inset: 0; background: url('/art/crowd.webp') no-repeat;
+  background-size: 600% 200%; background-position: calc(var(--col) * 20%) calc(var(--row) * 100%);
+  clip-path: inset(3% 1% 3% 2%);
+  animation: sway 4.5s ease-in-out var(--delay) infinite; transform-origin: bottom;
+}
+.no-motion .pedestrian { translate: var(--part) 0; }
+@keyframes sway { 0%,100% { transform: rotate(-1.8deg); } 50% { transform: translateY(-3%) rotate(2deg); } }
+
+@media (max-width: 760px) {
+  .contact { scroll-margin-top: -62px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; row-gap: min(5.5svh, 56px); padding-top: 7svh; }
+  .footer-grid .brand { font-size: 22px; }
+  .footer-grid p { font-size: 15px; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-grid > :not(:first-child) { display: flex; flex-direction: column; width: auto; font-size: 16px; row-gap: 1em; }
+  .farewell { padding: 36px 0 18px; }
+  .farewell h2 { font-size: 8vw; }
+  .farewell a { font-size: 12px; }
+  .street { height: clamp(235px, min(88vw, 46svh), 435px); }
+  .street-name { font-size: 28vw; top: 7%; }
+  .pedestrian { width: 16%; bottom: 28%; }
+  .pedestrian[data-row="1"] { width: 21%; bottom: -6%; }
+}

@@ -82,23 +82,28 @@ export function HeroCharacter({ phase }) {
   )
 }
 
-export function Pose({ type, reacting = false }) {
-  const reduced = useReducedMotion()
-  const laptop = type === 'laptop'
-  const [lookUp, setLookUp] = useState(false)
-  // She looks up when the visitor interacts with the project preview.
-  useEffect(() => {
-    if (!laptop || !reacting || reduced) return
-    setLookUp(true)
-    const timer = setTimeout(() => setLookUp(false), 1600)
-    return () => clearTimeout(timer)
-  }, [laptop, reacting, reduced])
+export function Sprite({ action }) {
   return (
-    <div className={'pose ' + type} aria-hidden="true">
-      <div className="actor">
-        <div className={'pose-frame ' + (lookUp ? 'look-up' : '')} />
-      </div>
+    <div className={'sprite sprite-' + action} aria-hidden="true">
+      <div className="photo" />
+      {action === 'wave' && <div className="photo palm" />}
+      {action === 'laptop' && <div className="photo glance" />}
     </div>
   )
 }
 
+export function Pose({ type, reacting = false }) {
+  const reduced = useReducedMotion()
+  const [lookUp, setLookUp] = useState(false)
+  useEffect(() => {
+    if (type !== 'laptop' || !reacting || reduced) return
+    setLookUp(true)
+    const timer = setTimeout(() => setLookUp(false), 1600)
+    return () => clearTimeout(timer)
+  }, [type, reacting, reduced])
+  return (
+    <div className={'pose ' + type + (lookUp ? ' look-up' : '')} aria-hidden="true">
+      <Sprite action={type} />
+    </div>
+  )
+}

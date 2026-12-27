@@ -9,11 +9,11 @@ Within one screen, a visitor should know Sanika is an IT engineering student in 
 | Step | Design and interaction | Check |
 | --- | --- | --- |
 | Opening | Type the launch command, reveal the eyes through a horizontal slit, then fade into a warm portrait scene over 2.45 seconds. | Skip intro and Escape bypass the sequence. Direct links to sections bypass it too. |
-| Introduction | An eight-frame walk leads into a close-up wave. The bubble types “Hi, I'm Sanika! Welcome to my portfolio.” A tailored black suit and white shirt carry through every pose. | The name, face, waving hand and links stay visible at phone and desktop widths. Replay intro restarts the scene. |
-| About | Explain why Sanika studies software decisions and model failures. Include her education at PCCOE and IIT Madras and her student chapter role. | Keep current study separate from completed qualifications. Confirm any future changes with Sanika. |
-| Skills | Move the clouds as the page scrolls. Sanika points to expandable examples from programming, AI/ML, frontend work and testing. | Each button updates its expanded state and can be operated with a keyboard. |
-| Projects | Show the laptop pose. Sanika looks up when visitors interact with a project. Give each project a technical question, an experiment and a link to the relevant source. | Visitors can switch projects without reloading or signing in to a service. |
-| Contact | Offer LinkedIn, GitHub and LeetCode on the dark footer. Fade into oversized lettering, a monochrome wave and a moving illustrated crowd. | All three profiles and Back to top work as normal links. The original photo stays outside the build. |
+| Introduction | A jointed canvas walk leads into a close-up wave. The bubble types “Hi, I'm Sanika! Welcome to my portfolio.” A tailored black suit and white shirt carry through every pose. | The name, face, waving hand and links stay visible at phone and desktop widths. Replay intro restarts the scene. |
+| About | Zoom out to the chair, then follow a dotted curve through the sky. Explain why Sanika studies software decisions and model failures. Include her education at PCCOE and IIT Madras and her student chapter role. | Keep current study separate from completed qualifications. Confirm any future changes with Sanika. |
+| Skills | Dive across the page as the clouds move. Sanika points to expandable examples from programming, AI/ML, frontend work and testing. | Each button updates its expanded state and can be operated with a keyboard. |
+| Projects | Reach across the curve and settle into the laptop pose. Sanika looks up when visitors interact with a project. Give each project a technical question, an experiment and a link to the relevant source. | Visitors can switch projects without reloading or signing in to a service. |
+| Contact | Offer LinkedIn, GitHub and LeetCode on the dark footer. Turn in midair and land between two rows of illustrated faces. They part on scroll and respond to the pointer. | All three profiles and Back to top work as normal links. The original photo stays outside the build. |
 
 ## Evidence behind the projects
 
@@ -24,12 +24,11 @@ Within one screen, a visitor should know Sanika is an IT engineering student in 
 ## Implementation and maintenance
 
 1. Run `npm ci` on a fresh checkout and `npm run dev` for the local preview. Edit the profile, navigation and education in `src/App.jsx`. Project descriptions and source links live in `src/Projects.jsx`. Metric and routing data live in `src/project-states.js`.
-2. Use the [artwork notes](./character-art.md) when regenerating any of the five local WebP assets. Keep the walk sheet in four columns by two rows and the action sheet in two columns by two rows. Align the raised wrist with the two clip paths in `src/style.css`.
+2. Use the [artwork notes](./character-art.md) when regenerating any of the six local WebP assets. Keep the three character sheets in two columns by two rows and the crowd in six columns by two rows. Align the raised wrist with the two clip paths in `src/style.css`.
 3. Keep the site's React components and Framer Motion transitions usable without animation. The system preference takes priority. Manual pause is available in the footer. Lenis handles desktop wheel input. Phones keep native touch scrolling. GSAP draws the packet only while the routing panel is visible and motion is enabled.
-4. Run `npm test` for the routing and evaluation checks and `npm run build` for the static site. Review `npm run preview` at narrow phone, tablet and desktop sizes. Check the walk, hand, speech bubble, menu, keyboard focus, active section, project controls, motion pause and contact links.
+4. Run `npm test` for the path, routing and evaluation checks and `npm run build` for the static site. Review `npm run preview` at narrow phone, tablet and desktop sizes. Check the walk, hand, speech bubble, menu, keyboard focus, active section, project controls, motion pause and contact links.
 5. Before publishing, confirm public profile visibility and review the latest repository links. Add a downloadable résumé or a public email only after Sanika supplies one for that purpose. The production output is in `dist/`.
 
 ## Motion references
 
 The sequence draws on the supplied [introduction](https://www.instagram.com/reel/Df96JztPlMh/), [character actions](https://www.instagram.com/reel/Dgz1yEShmuY/), [loader](https://www.instagram.com/reel/DhIgNoQhU0F/) and [footer](https://www.instagram.com/reel/Df4qnFfhV6n/). The site uses new artwork based on Sanika's photograph.
-

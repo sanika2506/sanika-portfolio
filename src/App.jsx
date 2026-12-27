@@ -1,9 +1,10 @@
 import { useEffect, useState, useRef } from 'react'
 import { motion, MotionConfig, useScroll, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUp, MapPin, Menu, Minus, Pause, Play, Plus, RotateCcw, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, ArrowUp, Cpu, SquareTerminal, MapPin, Menu, Minus, Pause, Play, Plus, RotateCcw, X } from 'lucide-react'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
-import { ease, HeroCharacter, Loader, Pose, Wave } from './Character'
+import { ease, HeroCharacter, Loader, Pose } from './Character'
+import Crowd from './Crowd'
 import WalkDirector from './WalkDirector'
 import { ReducedMotion, useReducedMotion, useSystemPreference } from './motion-settings'
 import Projects from './Projects'
@@ -29,6 +30,7 @@ function Header() {
   const [open, setOpen] = useState(false)
   const [current, setCurrent] = useState('home')
   const [scrolled, setScrolled] = useState(false)
+  const [atEnd, setAtEnd] = useState(false)
   const toggle = useRef(null)
   const links = useRef(null)
   useEffect(() => {
@@ -38,6 +40,7 @@ function Header() {
     const sections = [...document.querySelectorAll('main > section, footer')]
     function sync() {
       setScrolled(window.scrollY > 40)
+      setAtEnd(sections.at(-1).getBoundingClientRect().top < 95)
       const past = sections.filter(el => el.getBoundingClientRect().top <= window.innerHeight * 0.4)
       setCurrent(past.at(-1)?.id || 'home')
     }
@@ -56,7 +59,7 @@ function Header() {
     }
   }, [open])
   return (
-    <header className={'site-header fixed inset-x-0 top-0 z-30 ' + (open || scrolled ? 'filled' : '')}
+    <header className={'site-header fixed inset-x-0 top-0 z-30 ' + (atEnd && !open ? 'at-end ' : '') + (open || scrolled ? 'filled' : '')}
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}
       onClick={e => { if (e.target.closest('a')) setOpen(false) }}>
       <div className="header-line flex items-center justify-between">
@@ -94,7 +97,7 @@ function Flourish() {
 function Hero({ phase, onReplay, reduced }) {
   const visible = phase !== 'load'
   return (
-    <section className="hero relative overflow-hidden" id="home" aria-label="Introduction">
+    <section className="hero relative" id="home" aria-label="Introduction">
       <div className="hero-inner">
         <motion.div className="hero-name"
           initial={false} animate={{ y: visible ? 0 : 35, opacity: visible ? 1 : 0 }}
@@ -125,11 +128,13 @@ function Hero({ phase, onReplay, reduced }) {
 function About() {
   return (
     <section className="about" id="about" aria-labelledby="about-title">
-      <div className="wrap about-grid grid">
+      <div className="wrap about-grid">
+        <span className="sticker chip" aria-hidden="true"><Cpu /></span>
+        <span className="sticker code" aria-hidden="true"><SquareTerminal /></span>
         <div>
           <div className="eyebrow"><img src="/spark.svg" width="19" alt="" /> About me</div>
           <h2 id="about-title">Sanika <em>Shinde.</em></h2>
-          <Pose type="about-pose" />
+          <Pose type="drift" />
         </div>
         <div className="bio">
           <p>I like figuring out why a program makes a particular decision. In one project, that meant tracing a message through a network. In another, it meant looking at the traffic jams my model missed.</p>
@@ -158,10 +163,10 @@ function Skills({ reduced }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const drift = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
   return (
-    <section ref={ref} id="skills" className="skills relative overflow-hidden" aria-labelledby="skills-title">
+    <section ref={ref} id="skills" className="skills relative" aria-labelledby="skills-title">
       <motion.div className="sky" style={{ y: reduced ? 0 : drift }} />
       <div className="wrap skills-inner relative grid">
-        <Pose type="pointing" />
+        <Pose type="point" />
         <div className="skill-info">
           <h2 id="skills-title">My <em>skills.</em></h2>
           {skills.map(([title, tools, detail], i) => (
@@ -189,36 +194,34 @@ function Contact({ toggleMotion }) {
   const ref = useRef(null)
   const reduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] })
-  const x = useTransform(scrollYProgress, [0, 1], ['-10%', '0%'])
+  const x = useTransform(scrollYProgress, [0, 1], ['-8%', '0%'])
   return (
     <footer ref={ref} className="contact" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
         <div className="footer-grid grid items-start">
           <div>
             <Brand />
-            <p>Interested in working together?<br />Message me on LinkedIn.</p>
+            <p>Software engineering &amp; AI/ML</p>
             {toggleMotion && <button className="motion-switch flex items-center gap-2" onClick={toggleMotion}>
               {reduced ? <Play size={15} /> : <Pause size={15} />}
               {reduced ? 'Resume motion' : 'Pause motion'}
             </button>}
           </div>
-          <nav aria-label="Footer">{nav.map(label => <a key={label} href={'#' + label.toLowerCase()}>{label}</a>)}</nav>
+          <nav aria-label="Footer" className="footer-nav">{nav.map(label => <a key={label} href={'#' + label.toLowerCase()}>{label}</a>)}</nav>
           <div>
             {Object.entries(profiles).map(([name, url]) =>
               <a className="inline-link" href={url} key={name}>{name} <ArrowUpRight size={17} /></a>)}
           </div>
         </div>
         <div className="farewell flex items-center justify-between">
-          <h2 id="contact-title">See you <em>around.</em></h2>
-          <a className="circle" href="#home" aria-label="Back to top"><ArrowUp /></a>
+          <h2 id="contact-title">See you around.</h2>
+          <a className="inline-link" href="#home">Back to top <ArrowUp size={17} /></a>
         </div>
       </div>
-      <div className="street relative overflow-hidden" aria-hidden="true">
+      <div className="street relative" aria-hidden="true">
         <motion.div className="street-name" style={{ x: reduced ? 0 : x }}>Sanika</motion.div>
-        <Wave className="goodbye" />
-        <div className="people flex">
-          {[0,1,2].map(i => <img key={i} src="/art/crowd.webp" loading="lazy" alt="" width="2172" height="724" />)}
-        </div>
+        <Pose type="wave" />
+        <Crowd progress={scrollYProgress} reduced={reduced} />
       </div>
     </footer>
   )
@@ -267,7 +270,7 @@ export default function App() {
         <div inert={loading} className={reduced ? 'no-motion' : 'with-journey'}>
           <a className="skip-content" href="#about">Skip introduction</a>
           <Header />
-          <main>
+          <main className="scenes">
             <Hero phase={phase} onReplay={replay} reduced={reduced} />
             <About />
             <Skills reduced={reduced} />
@@ -280,5 +283,3 @@ export default function App() {
     </ReducedMotion.Provider>
   )
 }
-
-

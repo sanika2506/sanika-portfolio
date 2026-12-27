@@ -1,0 +1,67 @@
+/* Use one page-space coordinate system for the route, props and subject. */
+.with-journey, .no-motion { position: relative; isolation: isolate; overflow: clip; }
+.flight-stage { position: absolute; inset: 0; pointer-events: none; }
+.trail, .landmarks { position: absolute; inset: 0; opacity: var(--trail, 0); }
+.trail path { stroke: #26344182; stroke-width: 1.5px; stroke-dasharray: 2 7; stroke-linecap: round; }
+.landmarks i { position: absolute; width: 11px; height: 11px; background: #263441; translate: -50% -50%; rotate: 45deg; }
+.landmarks i:nth-child(odd) { width: 21px; height: 21px; rotate: 0deg; background: url('/spark.svg') center / contain no-repeat; }
+.chair, .flyer { position: absolute; top: -200px; left: -200px; width: 400px; height: 400px; opacity: 0; }
+.flyer { z-index: 3; will-change: transform; }
+.chair { z-index: 1; }
+.flyer, .chair, .hero-portrait:not(.entering) .actor, .bubble-wrap, .trail, .landmarks { transition: opacity .12s linear; }
+.hero-portrait .actor { transform-origin: 54.8% 16.7%; }
+.hero-inner .hero-bar { justify-content: flex-start; gap: clamp(18px, 3vw, 52px); }
+.hero-inner .location { margin: 0; }
+.hero-inner .replay { padding-left: 0; }
+@media (max-width: 760px) {
+  .hero-inner .hero-bar { gap: 6vw; }
+  .hero-inner .replay { gap: 5px; }
+}
+.hero, .street { overflow: clip; }
+.flight-stage, .hero, .crowd { overflow-anchor: none; }
+.hero-inner:has(.in-flight) .portrait { mask-image: linear-gradient(black 60%, transparent 85%); }
+.sprite, .photo { position: absolute; inset: 0; }
+.sprite { --sheet: url('/art/poses.webp'); --x: 0%; --y: 0%; }
+.photo { background: var(--sheet) var(--x) var(--y) / 200% 200% no-repeat; }
+.sprite-seated { translate: -3% 0; }
+.sprite-empty { --x: 100%; translate: -1.6% 0; }
+.sprite-empty .photo { clip-path: inset(0 0 1% 0); }
+.sprite-laptop { --y: 100%; translate: 4% -6%; scale: -1 1; }
+.sprite-laptop .photo { clip-path: inset(9% 0 0 0); transition: opacity .14s; }
+.sprite-laptop .glance { --sheet: url('/art/walk.webp'); --x: 100%; opacity: 0; translate: 5% 0; }
+.with-journey:has(.look-up) .sprite-laptop .glance { opacity: 1; }
+.with-journey:has(.look-up) .sprite-laptop .photo:first-child { opacity: 0; }
+.sprite-wave { --x: 100%; --y: 100%; translate: 2% 0; }
+.sprite-wave .photo:first-child { clip-path: polygon(0 22%, 33% 22%, 37% 17%, 37% 0, 100% 0, 100% 100%, 0 100%); }
+.palm { clip-path: polygon(0 0, 37% 0, 37% 17%, 33% 22%, 33% 23%, 0 23%); transform-origin: 30.3% 21.7%; }
+.arrived .palm { animation: wave 1.65s ease-in-out .2s 2; }
+.sprite-drift, .sprite-dive, .sprite-reach, .sprite-point { --sheet: url('/art/flight.webp'); }
+.sprite-dive { --x: 100%; translate: 2% 7%; }
+.sprite-reach { --y: 100%; }
+.sprite-point { --x: 100%; --y: 100%; }
+.sprite-lift, .sprite-tuck { --sheet: url('/art/walk.webp'); }
+.sprite-lift { --x: 100%; }
+.sprite-tuck { --y: 100%; }
+.sprite-tuck .photo { clip-path: inset(9.4% 0 0 0); }
+.sprite-lift .photo { clip-path: inset(0 0 .4% 0); }
+.flyer .sprite { opacity: 0; transition: opacity .11s ease; }
+.flyer[data-action=seated] .sprite-seated, .flyer[data-action=lift] .sprite-lift,
+.flyer[data-action=drift] .sprite-drift, .flyer[data-action=dive] .sprite-dive,
+.flyer[data-action=reach] .sprite-reach, .flyer[data-action=tuck] .sprite-tuck,
+.flyer[data-action=point] .sprite-point, .flyer[data-action=laptop] .sprite-laptop,
+.flyer[data-action=wave] .sprite-wave { opacity: 1; }
+.flyer[data-action=drift] .sprite-drift,
+.flyer[data-action=reach] .sprite-reach,
+.flyer[data-action=dive] .sprite-dive { animation: float 4s ease-in-out infinite; }
+.flyer[data-action=point] .sprite-point { animation: indicate 4.6s ease-in-out infinite; transform-origin: 44% 95%; }
+.flyer[data-action=laptop] .sprite-laptop { animation: type 3.5s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(-2.5%) rotate(-3deg); } 50% { transform: translateY(2.5%) rotate(3deg); } }
+@keyframes indicate { 0%, 65%, 100% { transform: none; } 75%, 89% { transform: rotate(2.2deg); } 82% { transform: rotate(1deg); } }
+@keyframes type { 0%, 100% { transform: translateY(-1.5%) rotate(-.7deg); } 50% { transform: translateY(1.5%) rotate(.7deg); } }
+.pose { position: absolute; aspect-ratio: 1; pointer-events: none; }
+.with-journey .pose { visibility: hidden; }
+.no-motion .pose { visibility: visible; }
+.pose.drift { width: 26vw; right: -25vw; top: 15%; rotate: 19deg; }
+.pose.point { width: 38vw; top: 50%; translate: 0 -50%; left: 0; }
+.pose.laptop { width: 30vw; right: -33vw; top: 10%; }
+.pose.wave { height: 68%; bottom: 1.5%; left: 50%; translate: -50%; filter: grayscale(1); z-index: 3; }

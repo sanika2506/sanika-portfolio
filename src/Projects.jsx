@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import { motion, useInView } from 'framer-motion'
 import { useReducedMotion } from './motion-settings'
-import { gsap } from 'gsap'
 import { Pose, ease } from './Character'
 import { roadCastResults, routingScenarios } from './project-states'
 import { createRoutingDiagram } from './routing-diagram'
@@ -60,11 +59,18 @@ function Routing() {
   useEffect(() => {
     const diagram = createRoutingDiagram(ref.current, scenario)
     const packet = { progress: 0 }
-    const tween = visible && !reduced && scenario.path.length ? gsap.to(packet, {
-      progress: 1, ease: 'none', repeat: -1, duration: 2.1, repeatDelay: 0.5,
-      onUpdate: () => diagram.draw(scenario, packet.progress),
-    }) : null
+    let tween, disposed = false
+    if (visible && !reduced && scenario.path.length) {
+      import('gsap').then(({ gsap }) => {
+        if (disposed) return
+        tween = gsap.to(packet, {
+          progress: 1, ease: 'none', repeat: -1, duration: 2.1, repeatDelay: 0.5,
+          onUpdate: () => diagram.draw(scenario, packet.progress),
+        })
+      }).catch(() => { /* The static route is already visible. */ })
+    }
     return () => {
+      disposed = true
       tween?.kill()
       diagram.destroy()
     }
@@ -168,4 +174,3 @@ export default function Projects() {
     </section>
   )
 }
-

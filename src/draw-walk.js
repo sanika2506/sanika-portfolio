@@ -2,20 +2,19 @@ import { FLOOR, HEIGHT, gait } from './gait'
 
 // Rigid details from Sanika’s suit sheet. The skeleton positions each part
 // independently. The canvas draws the fabric between joints in each frame.
-const jacket = new Path2D(`M218 87 L267 82 L281 112 Q282 129 269 157
-  Q255 179 277 207 L294 242 Q259 247 235 241 L207 244 L213 174
-  Q211 158 198 143 L199 108 Z`)
-const head = new Path2D(`M194 11 H322 V176 L297 176 Q284 166 284 146
-  Q285 116 258 101 L253 92 L230 100 L210 118 L192 104 Z`)
-const hand = new Path2D('M298 244 L318 234 L341 260 L337 284 L315 282 L303 256 Z')
-const shoe = new Path2D('M920 448 L958 447 L971 492 H878 V461 L914 457 Z')
+const jacket = new Path2D(`M274 124 L320 113 L372 192 L365 257 L354 300
+  L375 380 L245 391 L238 376 L251 314 L218 234 L241 170 Z`)
+const head = new Path2D(`M236 4 H417 V302 L362 295 L338 181 L303 138
+  L274 159 L231 122 Z`)
+const hand = new Path2D('M381 389 L412 372 L457 402 L446 449 L414 448 Z')
+const shoe = new Path2D('M78 603 L139 610 L186 636 L191 684 H64 V620 Z')
 const cloth = ['#141317', '#302c30', '#252327', '#161519', '#393439']
 const shade = ['#0d0c0f', '#242126', '#19181c', '#0c0c0e', '#272429']
 
-function sample(ctx, sheet, path, x, y, w, h, row = 0) {
+function sample(ctx, sheet, path, x, y, w, h) {
   ctx.save()
   ctx.clip(path)
-  ctx.drawImage(sheet, x, y + row, w, h, x, y, w, h)
+  ctx.drawImage(sheet, x, y, w, h, x, y, w, h)
   ctx.restore()
 }
 
@@ -37,8 +36,9 @@ function leg(ctx, sheet, { hip, knee, ankle }, near) {
   ctx.save()
   ctx.translate(ankle.x, ankle.y)
   ctx.rotate(ankle.angle)
-  ctx.translate(-940, -453)
-  sample(ctx, sheet, shoe, 878, 444, 94, 48)
+  ctx.scale(0.70, 0.70)
+  ctx.translate(-162, -632)
+  sample(ctx, sheet, shoe, 64, 599, 131, 85)
   ctx.restore()
 
   link(ctx, knee, ankle, 19, colors, length => {
@@ -84,9 +84,10 @@ function arm(ctx, sheet, { shoulder, elbow, wrist, handAngle }, near) {
   const colors = near ? cloth : shade
   ctx.save()
   ctx.translate(wrist.x, wrist.y)
-  ctx.rotate(handAngle + 0.435)
-  ctx.translate(-309, -241)
-  sample(ctx, sheet, hand, 294, 231, 48, 54, 512)
+  ctx.rotate(handAngle + 0.57)
+  ctx.scale(0.67, 0.67)
+  ctx.translate(-398, -380)
+  sample(ctx, sheet, hand, 380, 370, 79, 81)
   ctx.restore()
   link(ctx, elbow, wrist, 13, colors, length => {
     ctx.fillStyle = '#f6e6dc'
@@ -143,13 +144,13 @@ export function drawWalk(canvas, sheet, cycles, step, weight, facing) {
   ctx.save()
   ctx.translate(0, hipY)
   ctx.rotate(weight * (0.026 + 0.012 * Math.sin(beat)))
-  ctx.translate(-246, -212)
-  sample(ctx, sheet, jacket, 192, 80, 112, 174, 512)
-  ctx.translate(244, 95)
+  ctx.scale(0.70, 0.70)
+  ctx.translate(-300, -301)
+  sample(ctx, sheet, jacket, 218, 112, 162, 284)
+  ctx.translate(294, 131)
   ctx.rotate(-weight * (0.022 + 0.022 * Math.sin(beat - 0.6)))
-  ctx.translate(-244, -95 + weight * Math.cos(2 * beat))
-  sample(ctx, sheet, head, 190, 8, 134, 170, 512)
+  ctx.translate(-294, -131 + weight * Math.cos(2 * beat))
+  sample(ctx, sheet, head, 230, 4, 187, 300)
   ctx.restore()
   arm(ctx, sheet, near, true)
 }
-
